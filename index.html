@@ -709,7 +709,7 @@ async function analyzeReceipt() {
   };
 
   try {
-    const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=' + apiKey;
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + apiKey;
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -783,7 +783,7 @@ function renderItems() {
              onchange="updateItem(${idx},'translation',this.value)" placeholder="譯文">
       <input type="number" class="original-price" value="${item.amount}" 
              onchange="updateItem(${idx},'amount',parseFloat(this.value)||0)" step="0.01" min="0">
-      <div class="converted">${rate ? to + ' ' + converted.toFixed(2) : '—'}</div>
+      <div class="converted">${rate ? to + ' ' + converted.toFixed(2) : '--'}</div>
       <button class="btn btn-danger" onclick="removeItem(${idx})">✕</button>
     `;
     container.appendChild(row);
@@ -819,7 +819,7 @@ function updateTotals() {
   document.getElementById('total-orig').textContent = `${from} ${total.toFixed(2)}`;
   document.getElementById('total-converted').textContent = rate
     ? `${to} ${(total * rate).toFixed(2)}`
-    : '— (請輸入匯率)';
+    : '-- (請輸入匯率)';
 }
 
 document.getElementById('exchange-rate').addEventListener('input', () => { renderItems(); });
